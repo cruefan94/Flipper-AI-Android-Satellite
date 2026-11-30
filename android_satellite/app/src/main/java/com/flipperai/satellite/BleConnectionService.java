@@ -74,6 +74,9 @@ public final class BleConnectionService extends Service implements BleSatellite.
         @Override public boolean sendFrame(String response){
           return transport!=null && transport.send(response);
         }
+        @Override public void replyRejected(){
+          status("Custom AI1 reply was not accepted for Bluetooth transmission. Reconnect before retrying.");
+        }
       },
       ()->{
         if(cloud!=null)cloud.revokeActive();
@@ -93,6 +96,9 @@ public final class BleConnectionService extends Service implements BleSatellite.
         @Override public int maxFrameBytes(){return SatelliteProtocol.MAX_BYTES;}
         @Override public boolean sendFrame(String response){
           return transport!=null && transport.sendStockRpcAiFrame(response);
+        }
+        @Override public void replyRejected(){
+          status("Stock RPC AI1 reply was not accepted for Bluetooth transmission. Reconnect before retrying.");
         }
       },
       ()->{
