@@ -19,6 +19,8 @@ public final class BleAiRequestProcessor {
     boolean isReady();
     int maxFrameBytes();
     boolean sendFrame(String reply);
+    /** Reports a rejected enqueue, not an acknowledgement from the Flipper. */
+    default void replyRejected() {}
   }
 
   private final ExecutorService worker;
@@ -92,7 +94,11 @@ public final class BleAiRequestProcessor {
       if(consent && (!cloudConsent || !consentEpoch.current(permission)))return;
       // BluetoothGatt.writeCharacteristic is serialized by BleSatellite.
       // A completed AI inference is NOT proof that the GATT write succeeded.
-      link.sendFrame(answer);
+      if(!link.sendFrame(answer) && !closed && linkEpoch.matches(epoch)) {
+        // Do not blindly re-run inference or replay a reply with uncertain delivery.
+        // A new user-authorized session is the recovery boundary.
+        link.replyRejected();
+      }
     });
   }
 
