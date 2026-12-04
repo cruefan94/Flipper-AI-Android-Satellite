@@ -98,6 +98,9 @@ public final class DashboardActivity extends Activity {
         ? "Model installed on this phone. Test it or change your selected AI."
         : "Install an offline AI once, then choose or test it here.",
       "INSTALL / TEST",ModelsActivity.class);
+    panelCard(content,"▣","HARDWARE CONTROL CENTER",
+      "Prepare read-only device requests. Live hardware transport is not connected yet.",
+      "OPEN HARDWARE",HardwareCenterActivity.class);
     SatelliteUi.sectionTitle(this,content,"DEVICE STATUS & TOOLS");
     panelCard(content,"▥","PHONE COMPANION",
       "View phone battery, network and Bluetooth status.",
