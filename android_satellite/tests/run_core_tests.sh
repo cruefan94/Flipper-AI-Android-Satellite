@@ -81,3 +81,7 @@ python3 "$ROOT/android_satellite/tests/test_gatt_unexpected_connected_recovery_s
 # Hardware connectivity validation (no network or Android device required).
 javac -cp "$DEST" -d "$DEST" "$SRC/HardwareAddress.java" "$SRC/HardwareTls.java" "$ROOT/android_satellite/tests/HardwareAddressTest.java"
 java -cp "$DEST" com.flipperai.satellite.HardwareAddressTest
+
+# Native P4 read-only status parser and local endpoint policy.
+javac -cp "$DEST" -d "$DEST" "$SRC/HardwareAddress.java" "$SRC/P4StatusClient.java" "$ROOT/android_satellite/tests/P4StatusClientTest.java"
+java -cp "$DEST" com.flipperai.satellite.P4StatusClientTest
