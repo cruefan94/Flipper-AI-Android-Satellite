@@ -77,3 +77,15 @@ python3 "$ROOT/android_satellite/tests/test_cloud_revocation_source.py"
 
 # Static regression for unexpected GATT connected callback; not a hardware test.
 python3 "$ROOT/android_satellite/tests/test_gatt_unexpected_connected_recovery_source.py"
+
+# Hardware connectivity validation (no network or Android device required).
+javac -cp "$DEST" -d "$DEST" "$SRC/HardwareAddress.java" "$SRC/HardwareTls.java" "$ROOT/android_satellite/tests/HardwareAddressTest.java"
+java -cp "$DEST" com.flipperai.satellite.HardwareAddressTest
+
+# Native P4 read-only status parser and local endpoint policy.
+javac -cp "$DEST" -d "$DEST" "$SRC/HardwareAddress.java" "$SRC/P4StatusClient.java" "$ROOT/android_satellite/tests/P4StatusClientTest.java"
+java -cp "$DEST" com.flipperai.satellite.P4StatusClientTest
+
+# P4 audio command policy, no network or hardware.
+javac -cp "$DEST" -d "$DEST" "$SRC/HardwareAddress.java" "$SRC/HardwareTls.java" "$SRC/P4StatusClient.java" "$SRC/P4AudioClient.java" "$ROOT/android_satellite/tests/P4AudioClientTest.java"
+java -cp "$DEST" com.flipperai.satellite.P4AudioClientTest

@@ -22,6 +22,10 @@
     <uses-native-library android:name="libvndksupport.so" android:required="false"/>
     <uses-native-library android:name="libOpenCL.so" android:required="false"/>
     <service android:name=".BleConnectionService" android:exported="false" android:foregroundServiceType="connectedDevice"/>
+    <activity android:name=".HardwareCenterActivity" android:exported="false"/>
+    <activity android:name=".HardwareActivity" android:exported="false"/>
+    <activity android:name=".P4NativeStatusActivity" android:exported="false"/>
+    <activity android:name=".P4AudioActivity" android:exported="false"/>
     <activity android:name=".PhoneCompanionActivity" android:exported="false"/>
     <activity android:name=".GitHubActivity" android:exported="false"/>
     <activity android:name=".ModelsActivity" android:exported="false"/>
