@@ -85,3 +85,7 @@ java -cp "$DEST" com.flipperai.satellite.HardwareAddressTest
 # Native P4 read-only status parser and local endpoint policy.
 javac -cp "$DEST" -d "$DEST" "$SRC/HardwareAddress.java" "$SRC/P4StatusClient.java" "$ROOT/android_satellite/tests/P4StatusClientTest.java"
 java -cp "$DEST" com.flipperai.satellite.P4StatusClientTest
+
+# P4 audio command policy, no network or hardware.
+javac -cp "$DEST" -d "$DEST" "$SRC/HardwareAddress.java" "$SRC/HardwareTls.java" "$SRC/P4StatusClient.java" "$SRC/P4AudioClient.java" "$ROOT/android_satellite/tests/P4AudioClientTest.java"
+java -cp "$DEST" com.flipperai.satellite.P4AudioClientTest

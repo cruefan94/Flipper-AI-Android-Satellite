@@ -33,6 +33,7 @@ public final class P4NativeStatusActivity extends Activity {
         SatelliteUi.gap(this,page,10);
         SatelliteUi.primaryAction(this,page,"REFRESH / CONNECT",()->{enabled=true;poll();});
         SatelliteUi.action(this,page,"STOP AUTO REFRESH",()->{enabled=false;stop("Auto refresh stopped");});
+        SatelliteUi.action(this,page,"SPEAKER VOLUME / MUTE",()->SatelliteUi.open(this,P4AudioActivity.class));
         for(int i=0;i<LABELS.length;i++){
             LinearLayout card=SatelliteUi.column(this);
             int padding=SatelliteUi.dp(this,14);
