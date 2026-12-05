@@ -1,0 +1,6 @@
+# A52 / P4 / Pi read-only status (development only)
+Hardware Control Center > LIVE P4 / PI STATUS. P4 opens existing LAN HTTP page in the external browser; no commands sent. Pi status uses HTTPS with an owner-confirmed certificate fingerprint and IP SAN validation. Pi-to-P4 leg is unauthenticated HTTP, and Pi gateway has no client authentication. Use only on trusted private LAN, restrict with firewall, never forward ports to internet. No secret or private source is included.
+On Pi, copy pi_gateway.py and setup_pi_cert.sh into a private directory, choose LAN IP from hostname -I, then run:
+    sh setup_pi_cert.sh PI_IP
+    python3 pi_gateway.py --bind PI_IP --p4 P4_IP --port 8443 --cert pi_tls/cert.pem --key pi_tls/key.pem
+Replace both placeholders with actual LAN IPv4 addresses; optional --p4 may be omitted. Keep private key on Pi. Enter PI_IP:8443 and locally printed SHA256 cert fingerprint in app. No firmware flash required. Not a remote command API or AI gateway. No speaker commands, GPIO writes, or Pironman-specific integration. Android build and physical verification pending. Preserve installed app; never uninstall for signing errors. This branch inherits earlier radio removal; not approved as replacement for installed app.

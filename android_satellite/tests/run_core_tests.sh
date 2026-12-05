@@ -77,3 +77,7 @@ python3 "$ROOT/android_satellite/tests/test_cloud_revocation_source.py"
 
 # Static regression for unexpected GATT connected callback; not a hardware test.
 python3 "$ROOT/android_satellite/tests/test_gatt_unexpected_connected_recovery_source.py"
+
+# Hardware connectivity validation (no network or Android device required).
+javac -cp "$DEST" -d "$DEST" "$SRC/HardwareAddress.java" "$SRC/HardwareTls.java" "$ROOT/android_satellite/tests/HardwareAddressTest.java"
+java -cp "$DEST" com.flipperai.satellite.HardwareAddressTest

@@ -14,6 +14,7 @@ public final class HardwareCenterActivity extends Activity {
     LinearLayout page=SatelliteUi.scrollPage(this,"HARDWARE CONTROL CENTER",
       "A52 touchscreen interface • Local request preview only");
     SatelliteUi.backHome(this,page);
+    SatelliteUi.primaryAction(this,page,"LIVE P4 / PI STATUS",()->SatelliteUi.open(this,HardwareActivity.class));
     page.addView(SatelliteUi.text(this,
       "Transport not configured. No hardware commands are sent. Live status is unknown.",
       16,SatelliteUi.AMBER,true));
