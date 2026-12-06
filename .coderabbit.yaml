@@ -1,0 +1,4 @@
+# On-demand reviews only; no automatic review of new pull requests.
+reviews:
+  auto_review:
+    enabled: false

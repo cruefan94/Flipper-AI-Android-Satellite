@@ -1,0 +1,9 @@
+# Informational only until a coverage baseline has been verified.
+coverage:
+  status:
+    project:
+      default:
+        informational: true
+    patch:
+      default:
+        informational: true
