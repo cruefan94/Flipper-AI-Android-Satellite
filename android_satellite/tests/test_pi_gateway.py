@@ -12,12 +12,13 @@ class Tests(unittest.TestCase):
             with self.assertRaises(ValueError):g.parse_p4(bad)
     def test_tls_listener_defers_handshake(self):
         server=Mock()
-        server.socket=object()
+        original_socket=object()
+        server.socket=original_socket
         context=Mock()
         wrapped=object()
         context.wrap_socket.return_value=wrapped
         g.wrap_tls_listener(server,context)
-        context.wrap_socket.assert_called_once_with(server.socket,server_side=True,do_handshake_on_connect=False)
+        context.wrap_socket.assert_called_once_with(original_socket,server_side=True,do_handshake_on_connect=False)
         self.assertIs(server.socket,wrapped)
     def test_routes(self):
         with g.ThreadingHTTPServer(('127.0.0.1',0),g.Handler) as s:
