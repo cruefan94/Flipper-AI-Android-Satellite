@@ -1,4 +1,5 @@
 import sys, pathlib, unittest, threading, urllib.request, urllib.error, json
+from unittest.mock import Mock
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]/'pi_gateway'))
 import pi_gateway as g
 class Tests(unittest.TestCase):
@@ -9,6 +10,15 @@ class Tests(unittest.TestCase):
         self.assertEqual(g.parse_p4(html)["flash"],"16 MiB")
         for bad in (html.replace("Connected","Unknown"),html.replace("Northern Circuit P4","Other"),html+"<dt>Flash</dt><dd>16 MiB</dd>"):
             with self.assertRaises(ValueError):g.parse_p4(bad)
+    def test_tls_listener_defers_handshake(self):
+        server=Mock()
+        server.socket=object()
+        context=Mock()
+        wrapped=object()
+        context.wrap_socket.return_value=wrapped
+        g.wrap_tls_listener(server,context)
+        context.wrap_socket.assert_called_once_with(server.socket,server_side=True,do_handshake_on_connect=False)
+        self.assertIs(server.socket,wrapped)
     def test_routes(self):
         with g.ThreadingHTTPServer(('127.0.0.1',0),g.Handler) as s:
             t=threading.Thread(target=s.serve_forever,daemon=True);t.start()
