@@ -42,7 +42,7 @@ class Tests(unittest.TestCase):
                     with socket.create_connection(("127.0.0.1",server.server_port),timeout=2) as raw:
                         with client_context.wrap_socket(raw,server_hostname="localhost") as client:
                             client.settimeout(3)
-                            client.sendall(b"GET /status HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n")
+                            client.sendall(b"GET /status HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n")
                             response=b""
                             while True:
                                 chunk=client.recv(4096)
