@@ -93,6 +93,12 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):
         pass
 
+def wrap_tls_listener(server, context):
+    """Defer TLS negotiation until the request thread has installed its timeout."""
+    server.socket = context.wrap_socket(
+        server.socket, server_side=True, do_handshake_on_connect=False
+    )
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--bind', required=True, help='Private Pi LAN IPv4 address')
@@ -111,7 +117,7 @@ def main():
     ctx.minimum_version = ssl.TLSVersion.TLSv1_2
     ctx.load_cert_chain(args.cert, args.key)
     with ThreadingHTTPServer((args.bind, args.port), Handler) as server:
-        server.socket = ctx.wrap_socket(server.socket, server_side=True)
+        wrap_tls_listener(server, ctx)
         server.serve_forever()
 
 if __name__ == '__main__':
